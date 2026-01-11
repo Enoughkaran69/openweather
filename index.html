@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosphere | Premium Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="overlay"></div>
+
+    <div class="app-container">
+        <!-- Header / Search Section -->
+        <header>
+            <div class="logo">
+                <ion-icon name="partly-sunny"></ion-icon>
+                <span>Atmosphere</span>
+            </div>
+            <div class="search-box">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+            </div>
+            <div class="settings-btn" id="settings-btn" title="Settings">
+                <ion-icon name="settings-outline"></ion-icon>
+            </div>
+        </header>
+
+        <!-- Main Weather Display -->
+        <main>
+            <div class="current-weather">
+                <div class="weather-info">
+                    <h1 id="city-name">--</h1>
+                    <p id="date">--</p>
+                    <div class="temp-container">
+                        <span id="temperature">--&deg;</span>
+                    </div>
+                    <p id="weather-desc">--</p>
+                </div>
+                <div class="weather-icon-large">
+                    <img id="main-icon" src="" alt="" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Detailed Stats -->
+            <div class="weather-stats">
+                <div class="stat-card">
+                    <ion-icon name="water-outline"></ion-icon>
+                    <div>
+                        <p>Humidity</p>
+                        <span id="humidity">--%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <ion-icon name="speedometer-outline"></ion-icon>
+                    <div>
+                        <p>Wind Speed</p>
+                        <span id="wind-speed">-- km/h</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <ion-icon name="thermometer-outline"></ion-icon>
+                    <div>
+                        <p>Feels Like</p>
+                        <span id="feels-like">--&deg;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast items will be injected here -->
+                    <div class="forecast-placeholder">Search for a city to see the forecast</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- API Key Modal -->
+    <div class="modal-backdrop" id="api-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>API Configuration</h2>
+                <button id="close-modal"><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <div class="modal-body">
+                <p>Please enter your OpenWeather API Key to use this application.</p>
+                <div class="input-group">
+                    <input type="password" id="api-key-input" placeholder="Enter API Key">
+                    <button id="toggle-visibility"><ion-icon name="eye-outline"></ion-icon></button>
+                </div>
+                <p class="small-text"><a href="https://home.openweathermap.org/users/sign_up" target="_blank">Get a free API key here</a></p>
+            </div>
+            <div class="modal-footer">
+                <button id="save-api-key">Save & Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
